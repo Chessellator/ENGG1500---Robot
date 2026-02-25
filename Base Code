@@ -1,6 +1,5 @@
 from machine import Pin
 from motor import Motor
-from ultrasonic import sonic
 
 import time
 
@@ -22,40 +21,40 @@ while True:
     C = IR_sensor_C.value()
     L = IR_sensor_L.value()
     lmotor.set_forwards()
-    rmotor.set_forwards()
+    rmotor.set_backwards()
 
 #On Line
     if L == 1 and C == 0 and R ==1:
         ldrive = "fast"
-        lmotor.duty(50)
+        lmotor.duty(60)
         rdrive = "fast"
-        rmotor.duty(50)
+        rmotor.duty(40)
         direction = "straight"
 #Slow Left
     elif L == 0 and C == 0 and R == 1:
         ldrive = "slow"
-        lmotor.duty(25)
+        lmotor.duty(60)
         rdrive = "fast"
-        rmotor.duty(50)
+        rmotor.duty(40)
         direction = "slow left"
 #Hard Left
     elif L == 0 and C == 1 and R == 1:
         ldrive = "stop"
         lmotor.duty(0)
         rdrive = "fast"
-        rmotor.duty(50)
+        rmotor.duty(60)
         direction = "hard left"
 #Slow Right
     elif L == 1 and C == 0 and R == 0:
         ldrive = "fast"
-        lmotor.duty(50)
+        lmotor.duty(60)
         rdrive = "slow"
-        rmotor.duty(25)
+        rmotor.duty(40)
         direction = "slow right"
 #Hard Right
     elif L == 1 and C == 1 and R == 0:
         ldrive = "fast"
-        lmotor.duty(50)
+        lmotor.duty(60)
         rdrive = "stop"
         rmotor.duty(0)
         direction = "hard right"
@@ -74,6 +73,6 @@ while True:
         rmotor.duty(0)
         direction = "stopped"
     
-    print("L", L, "C", C, "R", R, "Direction", direction, "Left Motor Speed", lmotor.duty(), "Right Motor Speed", rmotor.duty())
+    print("L", L, "C", C, "R", R, "Direction", direction)
     
     time.sleep(0.5)
